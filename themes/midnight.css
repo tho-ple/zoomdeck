@@ -1,0 +1,10 @@
+/* dark — deep navy canvas, glowing frames */
+:root, body {
+  --bg: radial-gradient(ellipse at 30% 20%, #1b2547 0%, #0b1022 55%, #070a16 100%);
+  --card: #121a33; --fg: #e8ecf7; --muted: #8e9ac0; --edge: #24305a; --line: #3b4a80; --chip: #1c2647;
+  --c1: #4fd1c5; --c2: #f6ad55; --c3: #b794f4; --c4: #63b3ed; --c5: #f687b3; --c6: #9ae6b4;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-head: "Segoe UI Semibold", "Segoe UI", system-ui, sans-serif;
+  --shadow: 0 40px 120px rgba(0, 0, 0, .45);
+  --radius: 44px;
+}

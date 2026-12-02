@@ -1,0 +1,12 @@
+/* dark — technical blueprint grid, square frames, monospace accents */
+:root, body {
+  --bg: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 60px 60px, #0d2a4a;
+  --card: rgba(10, 34, 62, .92); --fg: #eaf4ff; --muted: #8fb3d9; --edge: #3d6fa3; --line: #6ea2d6; --chip: #133a63;
+  --c1: #ffd166; --c2: #4cc9f0; --c3: #f72585; --c4: #80ed99; --c5: #ff9f1c; --c6: #b8c0ff;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-head: "Cascadia Code", Consolas, ui-monospace, monospace;
+  --mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+  --shadow: none;
+  --radius: 6px;
+}

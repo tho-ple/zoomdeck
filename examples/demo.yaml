@@ -1,0 +1,38 @@
+theme: midnight
+layout: radial
+tilt: 4
+title: prezi-kit
+sub: Zooming presentations from a YAML outline
+children:
+  - title: The problem
+    text: Hand-written zoom decks mean **thousands of tokens** of CSS, JS and transforms, and the LLM guesses coordinates badly.
+    children:
+      - value: "10×"
+        label: fewer output tokens (measured on this deck)
+      - quote: The model should write ideas, not transforms.
+        by: design rule #1
+  - title: How it works
+    mermaid: |
+      flowchart LR
+        A[deck.yaml] --> B[layout.py]
+        B --> C[render.py]
+        C --> D[deck.html]
+    children:
+      - title: Layout from structure
+        items: [Nesting = zoom in, Siblings = arranged by layout, No coordinates in YAML]
+      - title: Fixed slide types
+        text: "11 types: title, text, bullets, stat, quote, image, compare, code, diagram, chart, html. The type is inferred from the keys you use." 
+  - title: Token cost per deck
+    chart:
+      type: hbar
+      labels: [Generated HTML (no runtime), prezi-kit YAML]
+      data: [3400, 340]
+  - title: Before / after
+    left: {title: Before, items: [Write CSS + JS, Compute transforms, Re-read HTML to edit]}
+    right: {title: After, items: [Write outline, Run build, Edit YAML]}
+  - title: Usage
+    lang: bash
+    code: |
+      python prezi.py new talk.yaml
+      python prezi.py build talk.yaml --open
+      python prezi.py shot talk.yaml overview

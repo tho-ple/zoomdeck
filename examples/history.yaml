@@ -1,0 +1,16 @@
+theme: paper
+layout: timeline
+title: A short history of zooming slides
+sub: From Prezi to plain HTML
+children:
+  - title: "2009: Prezi"
+    text: One infinite canvas instead of a stack of slides.
+  - title: "2011: impress.js"
+    text: The same idea with CSS3 transforms, **no plugin**, MIT licensed.
+    children:
+      - {value: "0", label: browser plugins needed}
+      - {quote: "It's a presentation framework based on the power of CSS3 transforms.", by: impress.js README}
+  - title: Usage share
+    chart: {type: doughnut, labels: [Linear slides, Zoom canvas], data: [85, 15]}
+  - title: "2026: LLM-written decks"
+    items: [Outline in, layout computed, HTML out]

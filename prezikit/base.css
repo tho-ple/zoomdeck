@@ -1,0 +1,92 @@
+/* prezi-kit base: structure only. Colours and fonts come from the theme's variables. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); overflow: hidden; }
+.fallback-message { display: none; }
+.impress-not-supported .fallback-message { display: block; padding: 2em; }
+
+.step {
+  width: 1600px; height: 900px; padding: 90px 120px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--card); border: 4px solid var(--edge); border-radius: var(--radius, 40px);
+  box-shadow: var(--shadow, none); font-size: 46px; line-height: 1.35;
+  transition: opacity .6s, border-color .6s;
+  --accent: var(--c1);
+}
+.step.b1 { --accent: var(--c1); } .step.b2 { --accent: var(--c2); } .step.b3 { --accent: var(--c3); }
+.step.b4 { --accent: var(--c4); } .step.b5 { --accent: var(--c5); } .step.b6 { --accent: var(--c6); }
+.step::before {               /* accent bar */
+  content: ""; position: absolute; left: 120px; top: 0; width: 220px; height: 14px;
+  background: var(--accent); border-radius: 0 0 10px 10px;
+}
+.step.active { border-color: var(--accent); }
+.step.overview, .step.ghost { background: none; border: 0; box-shadow: none; pointer-events: none; }
+.step.overview::before, .step.ghost::before { display: none; }
+.notes { display: none; }
+
+/* frames that contain zoom targets keep their own content in the top part */
+.step.has-kids { justify-content: flex-start; padding-top: 70px; }
+.step.has-kids .body { max-height: 52%; overflow: hidden; }
+.step.has-kids.t-title .body, .step.has-kids.t-stat .body { text-align: center; }
+
+h1, h2, h3 { font-family: var(--font-head, var(--font)); margin: 0 0 .45em; line-height: 1.1; letter-spacing: -0.01em; }
+h1 { font-size: 120px; }
+h2 { font-size: 78px; }
+h3 { font-size: 50px; color: var(--accent); }
+p { margin: 0 0 .6em; }
+a { color: var(--accent); }
+b { color: var(--accent); font-weight: 700; }
+code { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: .85em;
+       background: var(--chip); padding: .05em .3em; border-radius: 8px; }
+
+.t-title { text-align: center; align-items: center; }
+.t-title .sub { color: var(--muted); font-size: 54px; }
+.t-title h1::after { content: ""; display: block; width: 160px; height: 10px; margin: 50px auto 0;
+                     background: var(--accent); border-radius: 5px; }
+.d1.t-title h1, .d2.t-title h1, .d3.t-title h1 { font-size: 96px; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+li { position: relative; padding-left: 1.1em; margin: 0 0 .45em; }
+li::before { content: ""; position: absolute; left: 0; top: .48em; width: .42em; height: .42em;
+             border-radius: 50%; background: var(--accent); }
+
+.t-stat { text-align: center; align-items: center; }
+.t-stat .value { font-family: var(--font-head, var(--font)); font-size: 300px; font-weight: 800;
+                 line-height: 1; color: var(--accent); }
+.t-stat .label { font-size: 60px; color: var(--muted); margin-top: .4em; }
+
+.t-quote blockquote { margin: 0; font-size: 72px; line-height: 1.25; font-family: var(--font-head, var(--font));
+                      border-left: 14px solid var(--accent); padding-left: .6em; }
+.t-quote cite { display: block; margin-top: 1em; color: var(--muted); font-style: normal; padding-left: 1.4em; }
+.t-quote cite::before { content: "— "; }
+
+.t-image figure { margin: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.t-image img { flex: 1; min-height: 0; width: 100%; border-radius: 20px; }
+.t-image figcaption { color: var(--muted); font-size: 36px; margin-top: .5em; text-align: center; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.cols > div { border-top: 6px solid var(--edge); padding-top: 40px; }
+.cols > div:first-child { border-top-color: var(--accent); }
+
+.t-code pre { margin: 0; font-size: 34px; line-height: 1.45; border-radius: 20px; overflow: hidden; }
+.t-code pre code { display: block; padding: 40px 50px; background: var(--chip); font-size: 1em; }
+
+.t-diagram .mermaid { font-size: 16px; line-height: 1.4; flex: 1; min-height: 0; margin: 0; display: flex; justify-content: center; align-items: center;
+                      background: none; }
+.t-diagram .mermaid svg { width: 100% !important; max-width: none !important; height: 600px; }
+.t-chart .chart { position: relative; flex: 1; min-height: 0; height: 600px; }
+.t-chart .body, .t-diagram .body, .t-image .body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+/* faint connector lines between the root and its main branches */
+svg.links { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+svg.links line, svg.links polyline { stroke: var(--line); stroke-width: 10; fill: none;
+                                      stroke-dasharray: 2 26; stroke-linecap: round; }
+
+/* impress.js chrome */
+.impress-progressbar { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; }
+.impress-progressbar div { height: 100%; background: var(--c1); transition: width 1s; width: 0; }
+.impress-progress { position: fixed; right: 18px; bottom: 12px; color: var(--muted); font: 14px var(--font); }
+#impress-toolbar { position: fixed; left: 14px; bottom: 10px; opacity: .15; transition: opacity .3s; }
+#impress-toolbar:hover { opacity: 1; }
+#impress-toolbar button, #impress-toolbar select { font: 14px var(--font); background: var(--card); color: var(--fg);
+  border: 1px solid var(--edge); border-radius: 6px; margin-right: 4px; padding: 2px 8px; }

@@ -1,0 +1,10 @@
+/* light — warm paper canvas, ink text, serif headings */
+:root, body {
+  --bg: radial-gradient(circle, #e3dccb 2px, transparent 2.5px) 0 0 / 46px 46px, #f3efe6;
+  --card: #fffdf8; --fg: #2b2620; --muted: #7c7264; --edge: #e2d9c6; --line: #c9bc9f; --chip: #f1ebdd;
+  --c1: #d9583b; --c2: #2f7d6d; --c3: #3b5bdb; --c4: #c08a1e; --c5: #9c36b5; --c6: #1c7ed6;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-head: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --shadow: 0 30px 80px rgba(80, 60, 20, .12);
+  --radius: 28px;
+}
