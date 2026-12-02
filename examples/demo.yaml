@@ -1,7 +1,7 @@
 theme: midnight
 layout: radial
 tilt: 4
-title: prezi-kit
+title: zoomdeck
 sub: Zooming presentations from a YAML outline
 children:
   - title: The problem
@@ -25,7 +25,7 @@ children:
   - title: Token cost per deck
     chart:
       type: hbar
-      labels: [Generated HTML (no runtime), prezi-kit YAML]
+      labels: [Generated HTML (no runtime), zoomdeck YAML]
       data: [3400, 340]
   - title: Before / after
     left: {title: Before, items: [Write CSS + JS, Compute transforms, Re-read HTML to edit]}
@@ -33,6 +33,6 @@ children:
   - title: Usage
     lang: bash
     code: |
-      python prezi.py new talk.yaml
-      python prezi.py build talk.yaml --open
-      python prezi.py shot talk.yaml overview
+      python zoomdeck.py new talk.yaml
+      python zoomdeck.py build talk.yaml --open
+      python zoomdeck.py shot talk.yaml overview

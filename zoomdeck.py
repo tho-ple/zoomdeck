@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""prezi-kit CLI. Output is deliberately terse: it is read by an LLM.
+"""zoomdeck CLI. Output is deliberately terse: it is read by an LLM.
 
-  python prezi.py build deck.yaml [-o out.html] [--open]   validate + render
-  python prezi.py check deck.yaml                          validate only
-  python prezi.py shot  deck.yaml [step-id ...]            build + PNG of steps (default: overview)
-  python prezi.py new   deck.yaml                          write a starter deck
+  python zoomdeck.py build deck.yaml [-o out.html] [--open]   validate + render
+  python zoomdeck.py check deck.yaml                          validate only
+  python zoomdeck.py shot  deck.yaml [step-id ...]            build + PNG of steps (default: overview)
+  python zoomdeck.py new   deck.yaml                          write a starter deck
 """
 import argparse
 import os
@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from prezikit import schema, render  # noqa: E402
+from engine import schema, render  # noqa: E402
 
 STARTER = """\
 theme: midnight          # midnight | paper | blueprint
@@ -71,7 +71,7 @@ def build(path, out=None):
 
 
 def find_browser():
-    cands = [os.environ.get("PREZI_BROWSER"), shutil.which("chrome"), shutil.which("google-chrome"),
+    cands = [os.environ.get("ZOOMDECK_BROWSER"), shutil.which("chrome"), shutil.which("google-chrome"),
              shutil.which("chromium"), shutil.which("msedge"),
              r"C:\Program Files\Google\Chrome\Application\chrome.exe",
              r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -84,7 +84,7 @@ def shot(path, ids):
     html = build(path).resolve()
     browser = find_browser()
     if not browser:
-        sys.exit("error: no Chrome/Edge found; set PREZI_BROWSER")
+        sys.exit("error: no Chrome/Edge found; set ZOOMDECK_BROWSER")
     outdir = html.with_name(html.stem + "-shots")
     outdir.mkdir(exist_ok=True)
     for sid in ids or ["overview"]:
@@ -96,7 +96,7 @@ def shot(path, ids):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="prezi-kit: YAML outline -> zooming HTML presentation")
+    ap = argparse.ArgumentParser(description="zoomdeck: YAML outline -> zooming HTML presentation")
     ap.add_argument("cmd", choices=["build", "check", "shot", "new"])
     ap.add_argument("deck")
     ap.add_argument("ids", nargs="*", help="step ids for shot")

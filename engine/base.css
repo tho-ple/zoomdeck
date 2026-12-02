@@ -1,4 +1,4 @@
-/* prezi-kit base: structure only. Colours and fonts come from the theme's variables. */
+/* zoomdeck base: structure only. Colours and fonts come from the theme's variables. */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font); overflow: hidden; }

@@ -1,12 +1,12 @@
-# prezi-kit
+# zoomdeck
 
-Prezi-style zooming HTML presentations from a short YAML outline, designed so an LLM
+Zooming canvas presentations in HTML, from a short YAML outline, designed so an LLM
 writes **only the content** while scripts do the rest.
 
 ![Radial overview](docs/img/radial-overview.png)
 
 ```
- you / the LLM write            prezi-kit computes                 you get
+ you / the LLM write            zoomdeck computes                  you get
  ┌────────────────┐     ┌──────────────────────────────┐     ┌────────────────────┐
  │ talk.yaml      │ ──► │ layout.py  positions, zoom   │ ──► │ talk.html          │
  │ topics, nesting│     │ render.py  slide templates,  │     │ one file, impress  │
@@ -24,10 +24,10 @@ is bad at.
 
 ```bash
 pip install pyyaml
-python prezi.py new talk.yaml           # starter outline
-python prezi.py build talk.yaml --open  # -> talk.html
-python prezi.py shot talk.yaml overview # PNG check via headless Chrome/Edge
-python prezi.py check talk.yaml         # validate only
+python zoomdeck.py new talk.yaml           # starter outline
+python zoomdeck.py build talk.yaml --open  # -> talk.html
+python zoomdeck.py shot talk.yaml overview # PNG check via headless Chrome/Edge
+python zoomdeck.py check talk.yaml         # validate only
 ```
 
 Navigate with the arrow keys or space, or click any frame. `#/step-id` in the URL jumps to a step.
@@ -61,7 +61,7 @@ warn:  root.children[2]: 9 bullets; keep <= 6 or split into children
 ## Layouts
 
 Depth-1 topics are arranged around the root. Deeper topics sit **inside** their parent
-frame, so reaching them is a zoom-in (the Prezi effect). After visiting a topic's
+frame, so reaching them is a zoom-in (the zooming-canvas effect). After visiting a topic's
 children, the presentation zooms back out to that topic.
 
 ```
@@ -80,7 +80,7 @@ children, the presentation zooms back out to that topic.
 ## Using it with Claude Code
 
 ```bash
-python install_skill.py   # installs ~/.claude/skills/prezi/SKILL.md pointing at this folder
+python install_skill.py   # installs ~/.claude/skills/zoomdeck/SKILL.md pointing at this folder
 ```
 
 Then ask Claude for "a zooming presentation about X". The skill teaches Claude the schema
@@ -96,8 +96,8 @@ Sozi, reveal.js, Marp, Slidev) and image sources are in [docs/libraries.md](docs
 ## Layout of this repo
 
 ```
-prezi.py            CLI (build, check, shot, new)
-prezikit/           schema.py (validation), layout.py (positions), render.py (HTML),
+zoomdeck.py         CLI (build, check, shot, new)
+engine/             schema.py (validation), layout.py (positions), render.py (HTML),
                     base.css, charts.js, diagrams.js
 themes/*.css        a theme is ~10 CSS variables; copy one to make your own
 vendor/             impress.js 1.1.0 + its MIT license

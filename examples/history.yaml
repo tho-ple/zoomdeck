@@ -1,10 +1,10 @@
 theme: paper
 layout: timeline
 title: A short history of zooming slides
-sub: From Prezi to plain HTML
+sub: From desktop tools to plain HTML
 children:
-  - title: "2009: Prezi"
-    text: One infinite canvas instead of a stack of slides.
+  - title: "2009: The infinite canvas"
+    text: Hosted tools popularise one big canvas instead of a stack of slides.
   - title: "2011: impress.js"
     text: The same idea with CSS3 transforms, **no plugin**, MIT licensed.
     children:

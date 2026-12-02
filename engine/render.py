@@ -181,9 +181,9 @@ def render(deck, root, base_dir):
         head_libs.append(CDN["hljs_css"].format("github-dark" if dark else "github"))
         tail_libs += [CDN["hljs"], "<script>hljs.highlightAll()</script>"]
     if "mermaid" in ctx.needs:
-        tail_libs += [CDN["mermaid"], f"<script>{(KIT / 'prezikit' / 'diagrams.js').read_text(encoding='utf-8')}</script>"]
+        tail_libs += [CDN["mermaid"], f"<script>{(KIT / 'engine' / 'diagrams.js').read_text(encoding='utf-8')}</script>"]
     if "chart" in ctx.needs:
-        tail_libs += [CDN["chart"], f"<script>{(KIT / 'prezikit' / 'charts.js').read_text(encoding='utf-8')}</script>"]
+        tail_libs += [CDN["chart"], f"<script>{(KIT / 'engine' / 'charts.js').read_text(encoding='utf-8')}</script>"]
 
     # extra libraries requested by the deck (loaded after the built-in ones)
     head_libs += [f'<link rel="stylesheet" href="{esc(u)}">' for u in deck["styles"]]
@@ -196,7 +196,7 @@ def render(deck, root, base_dir):
 <meta name="viewport" content="width=1024">
 <title>{title}</title>
 <style>
-{(KIT / 'prezikit' / 'base.css').read_text(encoding='utf-8')}
+{(KIT / 'engine' / 'base.css').read_text(encoding='utf-8')}
 {theme_css}
 </style>
 {''.join(head_libs)}

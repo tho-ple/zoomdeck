@@ -1,4 +1,4 @@
-# Libraries: what exists, what prezi-kit uses, what you may use
+# Libraries: what exists, what zoomdeck uses, what you may use
 
 **Short version:** using open-source libraries is fine and encouraged. Everything listed here
 has a permissive license (MIT, ISC, BSD, OFL). You can use these libraries in any deck, including
@@ -7,7 +7,7 @@ project** (vendoring), keep its license file next to it. That is the only obliga
 
 Licenses were checked against npm and PyPI on 2026-12-02.
 
-## Built in (prezi-kit handles them for you)
+## Built in (zoomdeck handles them for you)
 
 ```
 impress.js   MIT    runtime: canvas, zoom transitions, keys, hash URLs   vendored, offline
@@ -47,15 +47,15 @@ them in `addEventListener('load', ...)`.
 ## Prior art: other zooming / HTML presentation tools
 
 ```
-impress.js   MIT     Prezi-style canvas in plain HTML. prezi-kit builds on it.
+impress.js   MIT     zoomable canvas in plain HTML. zoomdeck builds on it.
 Hovercraft!  MIT     reStructuredText -> impress.js; you still position slides yourself.
 Sozi         MPL-2   draw in Inkscape, animate frames over the SVG; GUI-first.
 reveal.js    MIT     linear/2-D slide stack, markdown, auto-animate; no zoom canvas.
 Marp, Slidev MIT     markdown -> linear slides; great when you don't need zooming.
-Prezi        proprietary SaaS; the original. Not open source.
+Commercial   hosted canvas-presentation services; proprietary, not covered here.
 ```
 
-What prezi-kit adds: the layout is computed from the outline's structure, and the
+What zoomdeck adds: the layout is computed from the outline's structure, and the
 input is a compact YAML that an LLM can write and edit cheaply.
 
 ## Assets (images)

@@ -1,16 +1,16 @@
 ---
-name: prezi
-description: Create Prezi-style zooming HTML presentations (impress.js canvas) from a compact YAML outline with prezi-kit. Use when the user asks for a zooming, Prezi-like, canvas or impress.js presentation, or an HTML talk that zooms into topics. You write only the YAML; the scripts compute the layout and the HTML.
+name: zoomdeck
+description: Create zooming canvas HTML presentations (impress.js) from a compact YAML outline with zoomdeck. Use when the user asks for a zooming, zoomable-canvas, non-linear or impress.js presentation, or an HTML talk that zooms into topics. You write only the YAML; the scripts compute the layout and the HTML.
 ---
 
-# prezi: zooming presentations from YAML
+# zoomdeck: zooming presentations from YAML
 
 Toolkit: `{{KIT}}`. You write **only YAML**. Never write, read or patch the generated HTML.
 
 ## Workflow
 1. Write `<name>.yaml` in the user's folder, following the schema below.
-2. `python "{{KIT}}/prezi.py" build <name>.yaml`. Fix every `error:` and act on each `warn:`.
-3. Optional visual check (each image costs tokens): `python "{{KIT}}/prezi.py" shot <name>.yaml overview <step-id>...`,
+2. `python "{{KIT}}/zoomdeck.py" build <name>.yaml`. Fix every `error:` and act on each `warn:`.
+3. Optional visual check (each image costs tokens): `python "{{KIT}}/zoomdeck.py" shot <name>.yaml overview <step-id>...`,
    then Read the PNGs in `<name>-shots/`. Step ids are slugified titles ("2011: impress.js" becomes `2011-impress-js`).
 4. To change something, edit the YAML and rebuild. Give the user the path to the `.html` file (arrow keys or click to navigate).
 
@@ -40,7 +40,7 @@ html     html (raw escape hatch)        title  title, sub
 A bare string is a title slide: `- "Section name"`. Inline markdown works: `**bold**` (accent colour), `*em*`, `` `code` ``, `[link](url)`.
 
 ## Layouts and nesting
-- `children` of depth-1 and deeper slides appear **inside** their parent as small frames, and the presentation zooms into them. That is the Prezi effect. Use nesting for detail instead of crowding a slide.
+- `children` of depth-1 and deeper slides appear **inside** their parent as small frames, and the presentation zooms into them. That is the zooming-canvas effect. Use nesting for detail instead of crowding a slide.
 - radial: hub and spokes, 3–7 topics. timeline: chronology or process. grid: many equal items. zoom: everything nested inside the root (≤ 6 topics).
 - Order matters. Presentation order is depth-first in YAML order.
 
